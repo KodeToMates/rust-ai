@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kizhi AI — Rust Chatbot Backend &amp; AI Learning Plan</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #ffffff;
+      --content: #faf8f5;
+      --card: #f8f6f2;
+      --card-border: #e8e2d9;
+      --border: #e8e2d9;
+      --foreground: #161413;
+      --muted-foreground: #6b645e;
+      --primary: #e4521b;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --chart-1: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0c0b0a;
+        --content: #161413;
+        --card: #1a1817;
+        --card-border: #2c2825;
+        --border: #2c2825;
+        --foreground: #f5f2eb;
+        --muted-foreground: #a89f97;
+        --primary: #ff6738;
+        --primary-foreground: #141210;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --chart-1: #60a5fa;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Kizhi AI v2
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+            Rust · Axum · Tokio
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+            d:\AI Agent\rust-ai
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Kizhi AI — Rust Backend &amp; AI Engineering Plan</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Learn core AI concepts by building a high-performance Rust chatbot service and integrating it with Next.js (<code class="font-mono">/api/kizhi-chat</code>).
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 shrink-0">
+        <div class="px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-center">
+          <div class="text-lg font-bold tabular-nums">6</div>
+          <div class="text-xs text-[var(--muted-foreground)]">AI Concepts</div>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-center">
+          <div class="text-lg font-bold tabular-nums">5</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Build Phases</div>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-center">
+          <div class="text-lg font-bold tabular-nums">&lt;15ms</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Rust Overhead</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" aria-label="Plan Sections">
+      <button type="button" data-tab="concepts" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        1. AI Concepts to Learn
+      </button>
+      <button type="button" data-tab="architecture" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        2. Rust Architecture &amp; Crates
+      </button>
+      <button type="button" data-tab="roadmap" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        3. 5-Phase Build Roadmap
+      </button>
+      <button type="button" data-tab="integration" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        4. Next.js Integration
+      </button>
+    </nav>
+
+    <!-- Tab 1: AI Concepts -->
+    <section id="tab-concepts" class="tab-panel space-y-4">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4">
+        <h2 class="text-sm sm:text-base font-bold">Why building Kizhi in Rust teaches real AI Engineering</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          In Next.js today, <code class="font-mono">route.ts</code> just forwards a static system prompt to Gemini. Building the AI service in Rust forces you to understand every layer under the hood—click any concept below to explore it.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="concepts-grid"></div>
+    </section>
+
+    <!-- Tab 2: Rust Architecture -->
+    <section id="tab-architecture" class="tab-panel hidden space-y-4">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Request Pipeline (Click a stage)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">From Next.js KizhiChatWidget to Rust Axum, Vector RAG, and LLM Streaming.</p>
+          </div>
+          <span class="text-xs font-mono text-[var(--primary)]">Axum + Tokio + Reqwest</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2" id="arch-nodes"></div>
+        <div id="arch-detail" class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 text-xs sm:text-sm space-y-1.5"></div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">
+        <h3 class="text-sm font-bold">Recommended Rust Crates (`Cargo.toml`)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs" id="crates-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 5-Phase Roadmap -->
+    <section id="tab-roadmap" class="tab-panel hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Check off steps as you learn and build each phase.</p>
+        <span id="roadmap-progress" class="text-xs font-mono font-semibold text-[var(--primary)]">0 / 5 completed</span>
+      </div>
+      <div class="space-y-2.5" id="roadmap-list"></div>
+    </section>
+
+    <!-- Tab 4: Next.js Integration -->
+    <section id="tab-integration" class="tab-panel hidden space-y-4">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold">Connecting `kodetomates-website` to Rust AI</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Keep <code class="font-mono">/api/kizhi-chat</code> in Next.js as a thin BFF proxy (or call the Rust service directly), preserving the exact <code class="font-mono">{ reply, actions }</code> contract that <code class="font-mono">KizhiChatWidget</code> expects.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">POST /v1/chat (Rust Axum)</div>
+            <pre class="font-mono text-xs overflow-x-auto whitespace-pre-wrap text-[var(--foreground)]">{
+  "session_id": "uuid-v4",
+  "message": "Tell me about AI Agents",
+  "history": [{ "role": "user", "content": "..." }]
+}</pre>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5">
+            <div class="font-bold text-[var(--success)]">Response JSON / SSE Stream</div>
+            <pre class="font-mono text-xs overflow-x-auto whitespace-pre-wrap text-[var(--foreground)]">{
+  "reply": "Vanakkam! ...",
+  "actions": [
+    { "label": "Explore Services", "href": "/what-we-do" }
+  ],
+  "sources": ["faq.json", "services.md"]
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const CONCEPTS = [
+      {
+        num: '01',
+        title: 'LLMs & Prompt Engineering',
+        tag: 'Foundation',
+        learn: 'How tokens, system prompts, temperature, max_tokens, and structured JSON output work when calling Gemini / OpenAI / Anthropic from Rust.',
+        kizhi: 'Move KIZHI_SYSTEM_PROMPT out of route.ts into versioned prompt templates in Rust.'
+      },
+      {
+        num: '02',
+        title: 'Streaming (SSE)',
+        tag: 'Real-Time UX',
+        learn: 'Server-Sent Events (SSE) with Tokio async streams so tokens appear word-by-word instead of blocking for 3 seconds.',
+        kizhi: 'Kizhi types replies live inside KizhiChatWidget.'
+      },
+      {
+        num: '03',
+        title: 'Embeddings & Vector Search (RAG)',
+        tag: 'Knowledge Base',
+        learn: 'Converting text into vector embeddings (cosine similarity) so the bot retrieves relevant facts before answering.',
+        kizhi: 'Index KodeToMates FAQs, services, and blogs so Kizhi answers accurately without hallucinating.'
+      },
+      {
+        num: '04',
+        title: 'Conversation Memory',
+        tag: 'State & Context',
+        learn: 'Managing token budgets using a sliding message window + Redis session storage (using your existing Upstash Redis!).',
+        kizhi: 'Remember multi-turn context across page reloads.'
+      },
+      {
+        num: '05',
+        title: 'Tool / Function Calling',
+        tag: 'Agentic AI',
+        learn: 'Letting the LLM decide when to call Rust functions (instead of brittle keyword if-else checks).',
+        kizhi: 'Replace hardcoded determineActionLinks() with LLM-driven route & lead-capture tools.'
+      },
+      {
+        num: '06',
+        title: 'Guardrails & Rate Limiting',
+        tag: 'Production Ops',
+        learn: 'Prompt-injection defense, per-IP rate limiting via Tower middleware, and token/latency telemetry.',
+        kizhi: 'Protect API keys and keep response latency predictable.'
+      }
+    ];
+
+    const ARCH = [
+      { id: 'ui', title: '1. KizhiChatWidget', sub: 'Next.js Client', detail: 'Sends user message + session_id to /api/kizhi-chat (or directly to Rust SSE endpoint).' },
+      { id: 'axum', title: '2. Axum Router', sub: 'Tower Middleware', detail: 'Handles CORS, rate limiting, request validation (serde), and routes to the chat handler.' },
+      { id: 'rag', title: '3. RAG Retriever', sub: 'Embeddings + Search', detail: 'Embeds user query, searches in-memory/Qdrant/pgvector index of KodeToMates docs & FAQs.' },
+      { id: 'llm', title: '4. LLM Client', sub: 'Gemini / OpenAI', detail: 'Sends system prompt + retrieved context + Redis history; streams tokens back via SSE.' },
+      { id: 'mem', title: '5. Upstash Redis', sub: 'Session Memory', detail: 'Stores conversation history with TTL so Kizhi remembers context across turns.' }
+    ];
+
+    const CRATES = [
+      { name: 'axum', role: 'Web Framework', desc: 'Ergonomic async HTTP + SSE streaming built on Tokio.' },
+      { name: 'tokio', role: 'Async Runtime', desc: 'High-concurrency async I/O for LLM & Redis calls.' },
+      { name: 'reqwest', role: 'HTTP Client', desc: 'Calls Gemini / OpenAI REST & streaming endpoints.' },
+      { name: 'serde / serde_json', role: 'Serialization', desc: 'Zero-boilerplate typed JSON request/response structs.' },
+      { name: 'redis', role: 'Session Memory', desc: 'Connects to your existing Upstash Cloud Redis.' },
+      { name: 'tower-http', role: 'Middleware', desc: 'CORS, tracing, timeouts, and rate limiting.' },
+      { name: 'dotenvy', role: 'Config', desc: 'Loads GEMINI_API_KEY and REDIS_URL from .env.' },
+      { name: 'tracing', role: 'Observability', desc: 'Structured logs for token usage & latency.' }
+    ];
+
+    const ROADMAP = [
+      { phase: 'Phase 1', title: 'Hello Axum + Basic LLM Call', desc: 'Init cargo project in rust-ai, build GET /health and POST /v1/chat calling Gemini API with serde types.' },
+      { phase: 'Phase 2', title: 'Streaming SSE Responses', desc: 'Upgrade /v1/chat/stream to Server-Sent Events using tokio-stream so tokens stream live.' },
+      { phase: 'Phase 3', title: 'Memory with Upstash Redis', desc: 'Persist per-session chat history in Redis with sliding window truncation.' },
+      { phase: 'Phase 4', title: 'RAG over KodeToMates Knowledge', desc: 'Embed faq.json + services, run cosine similarity search, and inject top-k context into prompts.' },
+      { phase: 'Phase 5', title: 'Next.js Integration & Deploy', desc: 'Point kodetomates-website /api/kizhi-chat to the Rust service and containerize with Docker.' }
+    ];
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function setTab(name) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === name;
+        b.className = active
+          ? 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+          : 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors';
+      });
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    setTab('concepts');
+
+    // Concepts
+    document.getElementById('concepts-grid').innerHTML = CONCEPTS.map(c => `
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-xs font-bold text-[var(--primary)]">${c.num}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${c.tag}</span>
+        </div>
+        <h3 class="text-sm font-bold">${c.title}</h3>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.learn}</p>
+        <div class="pt-2 border-t border-[var(--border)] text-xs">
+          <span class="font-semibold text-[var(--foreground)]">In Kizhi:</span>
+          <span class="text-[var(--muted-foreground)]">${c.kizhi}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // Architecture
+    let activeArch = 'axum';
+    const archNodes = document.getElementById('arch-nodes');
+    const archDetail = document.getElementById('arch-detail');
+    function renderArch() {
+      archNodes.innerHTML = ARCH.map(n => {
+        const on = n.id === activeArch;
+        return `
+          <button type="button" data-id="${n.id}" class="text-left p-3 rounded-lg border transition-all cursor-pointer ${
+            on ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'
+          }">
+            <div class="text-xs font-bold">${n.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${n.sub}</div>
+          </button>
+        `;
+      }).join('');
+      const cur = ARCH.find(n => n.id === activeArch);
+      archDetail.innerHTML = `<div class="font-bold">${cur.title} (${cur.sub})</div><p class="text-[var(--muted-foreground)]">${cur.detail}</p>`;
+      archNodes.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeArch = b.dataset.id; renderArch(); }));
+    }
+    renderArch();
+
+    document.getElementById('crates-grid').innerHTML = CRATES.map(cr => `
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+        <div class="font-mono font-bold text-[var(--primary)]">${cr.name}</div>
+        <div class="font-semibold">${cr.role}</div>
+        <div class="text-[var(--muted-foreground)]">${cr.desc}</div>
+      </div>
+    `).join('');
+
+    // Roadmap
+    const done = new Set();
+    const roadmapList = document.getElementById('roadmap-list');
+    const roadmapProg = document.getElementById('roadmap-progress');
+    function renderRoadmap() {
+      roadmapProg.textContent = `${done.size} / ${ROADMAP.length} completed`;
+      roadmapList.innerHTML = ROADMAP.map((r, i) => {
+        const checked = done.has(i);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] cursor-pointer hover:border-[var(--primary)] transition-colors">
+            <input type="checkbox" data-idx="${i}" ${checked ? 'checked' : ''} class="mt-1 accent-[var(--primary)]" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-bold text-[var(--primary)]">${r.phase}</span>
+                <span class="text-sm font-bold ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${r.title}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${r.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+      roadmapList.querySelectorAll('input').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          if (e.target.checked) done.add(idx); else done.delete(idx);
+          renderRoadmap();
+        });
+      });
+    }
+    renderRoadmap();
+  </script>
+</body>
+</html>

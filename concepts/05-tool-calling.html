@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 · Tool &amp; Function Calling — Kizhi AI Lab</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#fff; --content:#faf8f5; --card:#f8f6f2; --card-border:#e8e2d9; --border:#e8e2d9; --foreground:#161413; --muted-foreground:#6b645e; --primary:#e4521b; --primary-foreground:#fff; --success:#059669; }
+    @media (prefers-color-scheme: dark) { :root { --background:#0c0b0a; --content:#161413; --card:#1a1817; --card-border:#2c2825; --border:#2c2825; --foreground:#f5f2eb; --muted-foreground:#a89f97; --primary:#ff6738; --primary-foreground:#141210; --success:#34d399; } }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <header class="pb-4 border-b border-[var(--border)]">
+      <a href="../index.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">← Back to Rust AI Hub</a>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">05 · Tool / Function Calling</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Instead of hardcoded <code class="font-mono">if (text.includes('seo'))</code>, let the LLM invoke typed Rust functions.</p>
+    </header>
+
+    <div class="flex flex-wrap gap-2">
+      <button onclick="runTool('seo')" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">Query: "Audit my site SEO"</button>
+      <button onclick="runTool('lead')" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">Query: "Book a strategy call"</button>
+      <button onclick="runTool('blog')" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">Query: "Latest AI engineering posts"</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-1.5">
+        <div class="font-bold text-[var(--primary)]">Step 1 · LLM Emits Tool Call</div>
+        <pre id="step1" class="p-2.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono whitespace-pre-wrap"></pre>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-1.5">
+        <div class="font-bold text-[var(--success)]">Step 2 · Rust Executes Function</div>
+        <pre id="step2" class="p-2.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono whitespace-pre-wrap"></pre>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-1.5">
+        <div class="font-bold">Step 3 · Final Kizhi Reply</div>
+        <div id="step3" class="p-2.5 rounded bg-[var(--content)] border border-[var(--border)] leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      seo: {
+        call: { tool: 'get_service_info', args: { slug: 'seo' } },
+        rust: { route: '/what-we-do/seo', cta: 'Request Free SEO Audit' },
+        reply: 'Vanakkam! 🦜 We run code-level Technical SEO & Core Web Vitals audits. Check /what-we-do/seo or book a free audit!'
+      },
+      lead: {
+        call: { tool: 'open_contact_route', args: { intent: 'strategy_call' } },
+        rust: { route: '/contact', status: 'ready' },
+        reply: 'Let’s build! Head over to /contact to schedule your strategy call with our engineering team.'
+      },
+      blog: {
+        call: { tool: 'fetch_latest_blogs', args: { topic: 'ai', limit: 2 } },
+        rust: { posts: ['Rust + RAG Architectures', 'Next.js 16 Core Web Vitals'], route: '/blog' },
+        reply: 'Here are our latest AI engineering articles on /blog: "Rust + RAG Architectures" and "Next.js 16 Core Web Vitals".'
+      }
+    };
+
+    function runTool(key) {
+      const s = SCENARIOS[key];
+      document.getElementById('step1').textContent = JSON.stringify(s.call, null, 2);
+      document.getElementById('step2').textContent = JSON.stringify(s.rust, null, 2);
+      document.getElementById('step3').textContent = s.reply;
+    }
+    runTool('seo');
+  </script>
+</body>
+</html>

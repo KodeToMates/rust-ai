@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KodeToMates Rust AI — Learning &amp; Architecture Hub</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#fff; --content:#faf8f5; --card:#f8f6f2; --card-border:#e8e2d9; --border:#e8e2d9; --foreground:#161413; --muted-foreground:#6b645e; --primary:#e4521b; --primary-foreground:#fff; --success:#059669; }
+    @media (prefers-color-scheme: dark) { :root { --background:#0c0b0a; --content:#161413; --card:#1a1817; --card-border:#2c2825; --border:#2c2825; --foreground:#f5f2eb; --muted-foreground:#a89f97; --primary:#ff6738; --primary-foreground:#141210; --success:#34d399; } }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="pb-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Kizhi AI · Rust Track
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-2">Rust AI Engineering Hub</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Your complete interactive curriculum &amp; architecture workspace for building Kizhi AI in Rust.
+        </p>
+      </div>
+      <div class="text-xs font-mono px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+        D:\AI Agent\rust-ai\
+      </div>
+    </header>
+
+    <!-- Core Guides -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Core Guides &amp; Plans</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="./rust-learning-guide.html" class="block rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 hover:border-[var(--primary)] transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-[var(--primary)]">STEP 1 · FOUNDATION</span>
+            <span class="text-xs text-[var(--muted-foreground)]">7 Lessons →</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold mt-1">Learn Rust First (Java &amp; TS → Rust)</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Ownership, structs/enums, Result/Option, Serde JSON, Tokio async, and Axum handlers mapped to what you already know.
+          </p>
+        </a>
+
+        <a href="./kizhi-rust-ai-plan.html" class="block rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 hover:border-[var(--primary)] transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-[var(--primary)]">STEP 2 · ARCHITECTURE</span>
+            <span class="text-xs text-[var(--muted-foreground)]">5 Phases →</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold mt-1">Kizhi AI Rust Backend Plan</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Full Axum + Tokio + Upstash Redis + RAG architecture, crate list, and Next.js integration contract.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6 Real-Time AI Concept Labs -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Interactive AI Concept Labs (`concepts/`)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="labs-grid"></div>
+    </section>
+
+    <!-- Folder Structure -->
+    <section class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
+      <h2 class="text-sm font-bold">Folder Structure</h2>
+      <pre class="text-xs font-mono text-[var(--muted-foreground)] overflow-x-auto leading-relaxed">rust-ai/
+├── index.html                           ← You are here (Hub)
+├── rust-learning-guide.html             ← Step 1: Rust fundamentals
+├── kizhi-rust-ai-plan.html              ← Step 2: Architecture &amp; roadmap
+└── concepts/                            ← Step 3: Real-time AI concept labs
+    ├── 01-llm-prompting.html
+    ├── 02-streaming-sse.html
+    ├── 03-rag-embeddings.html
+    ├── 04-conversation-memory.html
+    ├── 05-tool-calling.html
+    └── 06-guardrails-rate-limit.html</pre>
+    </section>
+
+  </div>
+
+  <script>
+    const LABS = [
+      { num: '01', href: './concepts/01-llm-prompting.html', title: 'LLMs & Prompt Engineering', desc: 'Tweak temperature, max tokens, and system prompts live.' },
+      { num: '02', href: './concepts/02-streaming-sse.html', title: 'Real-Time Streaming (SSE)', desc: 'Watch token-by-token SSE streaming vs blocking JSON.' },
+      { num: '03', href: './concepts/03-rag-embeddings.html', title: 'Embeddings & Vector RAG', desc: 'Test cosine similarity retrieval over KodeToMates docs.' },
+      { num: '04', href: './concepts/04-conversation-memory.html', title: 'Conversation Memory (Redis)', desc: 'Simulate sliding-window context trimming in Upstash Redis.' },
+      { num: '05', href: './concepts/05-tool-calling.html', title: 'Tool / Function Calling', desc: 'See the LLM emit tool calls that execute Rust functions.' },
+      { num: '06', href: './concepts/06-guardrails-rate-limit.html', title: 'Guardrails & Rate Limiting', desc: 'Spam the token-bucket limiter (429) & test prompt-injection defense.' },
+    ];
+
+    document.getElementById('labs-grid').innerHTML = LABS.map(l => `
+      <a href="${l.href}" class="block rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 hover:border-[var(--primary)] transition-all space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-[var(--primary)]">LAB ${l.num}</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Open →</span>
+        </div>
+        <h3 class="text-sm font-bold">${l.title}</h3>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${l.desc}</p>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>

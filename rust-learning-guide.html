@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Rust for Kizhi AI — Interactive Guide</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #ffffff;
+      --content: #faf8f5;
+      --card: #f8f6f2;
+      --card-border: #e8e2d9;
+      --border: #e8e2d9;
+      --foreground: #161413;
+      --muted-foreground: #6b645e;
+      --primary: #e4521b;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0c0b0a;
+        --content: #161413;
+        --card: #1a1817;
+        --card-border: #2c2825;
+        --border: #2c2825;
+        --foreground: #f5f2eb;
+        --muted-foreground: #a89f97;
+        --primary: #ff6738;
+        --primary-foreground: #141210;
+        --success: #34d399;
+        --warning: #fbbf24;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Rust Track
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+            Java &amp; TypeScript → Rust
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Learn Rust First (For Kizhi AI Backend)</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Only the Rust fundamentals you actually need to build Axum + Tokio + LLM APIs—mapped to Java &amp; TypeScript concepts you already know.
+        </p>
+      </div>
+      <div class="px-3.5 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-right shrink-0">
+        <div class="text-xs text-[var(--muted-foreground)]">Progress</div>
+        <div id="progress-text" class="text-base font-bold tabular-nums text-[var(--primary)]">0 / 7 lessons</div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" aria-label="Learning Tabs">
+      <button type="button" data-tab="lessons" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        1. Core Rust Lessons (7)
+      </button>
+      <button type="button" data-tab="compare" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        2. Java / TS → Rust Cheatsheet
+      </button>
+      <button type="button" data-tab="setup" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">
+        3. Local Setup &amp; Commands
+      </button>
+    </nav>
+
+    <!-- Tab 1: Lessons -->
+    <section id="tab-lessons" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 space-y-2" id="lesson-list"></div>
+      <div class="lg:col-span-7 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 space-y-4" id="lesson-detail"></div>
+    </section>
+
+    <!-- Tab 2: Cheatsheet -->
+    <section id="tab-compare" class="tab-panel hidden">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">
+                <th class="p-3 font-semibold">Concept</th>
+                <th class="p-3 font-semibold">Java / Spring Boot</th>
+                <th class="p-3 font-semibold">TypeScript / Next.js</th>
+                <th class="p-3 font-semibold text-[var(--primary)]">Rust Equivalent</th>
+              </tr>
+            </thead>
+            <tbody id="compare-rows" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Setup -->
+    <section id="tab-setup" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2.5">
+          <h2 class="text-sm sm:text-base font-bold">1. Install Rust (Windows)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Install <code class="font-mono">rustup</code> (includes <code class="font-mono">rustc</code> compiler and <code class="font-mono">cargo</code> package manager) via winget or rustup.rs:</p>
+          <pre class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono text-xs overflow-x-auto">winget install Rustlang.Rustup
+rustc --version
+cargo --version</pre>
+        </div>
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2.5">
+          <h2 class="text-sm sm:text-base font-bold">2. Essential Cargo Commands</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Think of <code class="font-mono">cargo</code> as Maven + npm combined:</p>
+          <pre class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono text-xs overflow-x-auto">cargo new kizhi-ai     # create project
+cargo add axum tokio   # add dependencies
+cargo check            # fast typecheck (like tsc)
+cargo run              # build &amp; run server</pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const LESSONS = [
+      {
+        num: '01',
+        title: 'Variables, Mutability & Types',
+        time: 'Day 1',
+        why: 'Variables are immutable by default in Rust (`let`), unlike JS/Java. You must write `let mut` to mutate.',
+        kizhi: 'Used everywhere for request payloads, counters, and config.',
+        code: `let model = "gemini-2.5-flash"; // immutable
+let mut retries = 0;            // mutable
+retries += 1;`
+      },
+      {
+        num: '02',
+        title: 'Ownership & Borrowing (&T / &mut T)',
+        time: 'Day 2–3',
+        why: 'Rust has no garbage collector. Every value has one owner; pass references (`&str`, `&AppState`) instead of copying.',
+        kizhi: 'Share your Gemini API client & Redis pool across Axum routes without cloning.',
+        code: `fn build_prompt(user_msg: &str) -> String {
+    format!("Vanakkam! User asked: {}", user_msg)
+}`
+      },
+      {
+        num: '03',
+        title: 'Structs, Enums & Pattern Matching',
+        time: 'Day 4',
+        why: 'Rust uses `struct` (data) + `impl` (methods) instead of classes, and powerful `enum` + `match` instead of null/switch.',
+        kizhi: 'Model ChatRole (User/Assistant), ActionLink, and LLM responses cleanly.',
+        code: `enum Role { User, Assistant }
+
+struct ChatMessage {
+    role: Role,
+    content: String,
+}`
+      },
+      {
+        num: '04',
+        title: 'Error Handling (Result & Option)',
+        time: 'Day 5',
+        why: 'No `try/catch` or `null`! Functions return `Result<T, E>` or `Option<T>`, and `?` propagates errors cleanly.',
+        kizhi: 'Handle failed Gemini HTTP calls or missing env vars without crashing the server.',
+        code: `async fn fetch_reply(msg: &str) -> Result<String, reqwest::Error> {
+    let res = reqwest::get("https://api.example.com").await?;
+    Ok(res.text().await?)
+}`
+      },
+      {
+        num: '05',
+        title: 'Traits & Serde JSON',
+        time: 'Day 6',
+        why: 'Traits are like Java interfaces. `#[derive(Serialize, Deserialize)]` auto-generates JSON parsing.',
+        kizhi: 'Parse incoming `{ message, history }` from Next.js and return `{ reply, actions }`.',
+        code: `#[derive(serde::Deserialize)]
+struct ChatRequest {
+    message: String,
+}
+
+#[derive(serde::Serialize)]
+struct ChatResponse {
+    reply: String,
+}`
+      },
+      {
+        num: '06',
+        title: 'Async / Await with Tokio',
+        time: 'Day 7',
+        why: 'Tokio is Rust’s async runtime (like Node’s event loop, but multi-threaded).',
+        kizhi: 'Concurrently call Gemini LLM + Upstash Redis without blocking threads.',
+        code: `#[tokio::main]
+async fn main() {
+    let (reply, history) = tokio::join!(call_llm(), load_redis());
+}`
+      },
+      {
+        num: '07',
+        title: 'Axum Web Server & SSE Streaming',
+        time: 'Day 8–9',
+        why: 'Axum maps routes to async Rust functions with type-safe JSON extractors (`Json<ChatRequest>`).',
+        kizhi: 'Exposes `POST /v1/chat` and `GET /health` for `kodetomates-website`.',
+        code: `async fn chat_handler(
+    Json(payload): Json<ChatRequest>,
+) -> Json<ChatResponse> {
+    Json(ChatResponse { reply: format!("Echo: {}", payload.message) })
+}`
+      }
+    ];
+
+    const COMPARE = [
+      ['Package Manager', 'Maven (pom.xml)', 'npm (package.json)', 'Cargo (Cargo.toml)'],
+      ['Type Check', 'javac / mvn compile', 'tsc --noEmit', 'cargo check'],
+      ['Null Safety', 'Optional<T> / null', 'T | null | undefined', 'Option<T> (Some / None)'],
+      ['Errors', 'try / catch Exceptions', 'try / catch / throw', 'Result<T, E> + ? operator'],
+      ['Interfaces', 'interface', 'interface / type', 'trait'],
+      ['Async Runtime', 'Project Loom / CompletableFuture', 'Node.js Event Loop', 'Tokio (#[tokio::main])'],
+      ['Web Framework', 'Spring Boot @RestController', 'Next.js Route Handlers', 'Axum Router']
+    ];
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function setTab(name) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === name;
+        b.className = active
+          ? 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+          : 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors';
+      });
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    setTab('lessons');
+
+    // Lessons master-detail + completion tracking
+    let selected = 0;
+    const completed = new Set();
+    const listEl = document.getElementById('lesson-list');
+    const detailEl = document.getElementById('lesson-detail');
+    const progEl = document.getElementById('progress-text');
+
+    function renderLessons() {
+      progEl.textContent = `${completed.size} / ${LESSONS.length} lessons`;
+      listEl.innerHTML = LESSONS.map((l, idx) => {
+        const active = idx === selected;
+        const done = completed.has(idx);
+        return `
+          <button type="button" data-idx="${idx}" class="w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+            active ? 'border-[var(--primary)] bg-[var(--card)] ring-1 ring-[var(--primary)]' : 'border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)]'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-[var(--primary)]">${l.num}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${l.time}</span>
+              </div>
+              <div class="text-sm font-bold truncate mt-0.5">${l.title}</div>
+            </div>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+              done ? 'bg-[var(--success)]/15 text-[var(--success)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]'
+            }">${done ? 'Done' : 'Start'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = LESSONS[selected];
+      const isDone = completed.has(selected);
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <span class="font-mono text-xs font-bold text-[var(--primary)]">Lesson ${cur.num} · ${cur.time}</span>
+            <h2 class="text-base sm:text-lg font-bold mt-0.5">${cur.title}</h2>
+          </div>
+          <button type="button" id="toggle-done" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+            isDone ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+          }">
+            ${isDone ? 'Completed ✓' : 'Mark Complete'}
+          </button>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div><span class="font-semibold">Core Idea:</span> <span class="text-[var(--muted-foreground)]">${cur.why}</span></div>
+          <div><span class="font-semibold">In Kizhi AI:</span> <span class="text-[var(--muted-foreground)]">${cur.kizhi}</span></div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">Example Rust Code</div>
+          <pre class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono text-xs overflow-x-auto leading-relaxed">${cur.code}</pre>
+        </div>
+      `;
+
+      listEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        selected = Number(b.dataset.idx);
+        renderLessons();
+      }));
+      document.getElementById('toggle-done').addEventListener('click', () => {
+        if (completed.has(selected)) completed.delete(selected);
+        else completed.add(selected);
+        renderLessons();
+      });
+    }
+    renderLessons();
+
+    // Comparison table
+    document.getElementById('compare-rows').innerHTML = COMPARE.map(row => `
+      <tr class="hover:bg-[var(--content)]/60">
+        <td class="p-3 font-semibold">${row[0]}</td>
+        <td class="p-3 font-mono text-xs text-[var(--muted-foreground)]">${row[1]}</td>
+        <td class="p-3 font-mono text-xs text-[var(--muted-foreground)]">${row[2]}</td>
+        <td class="p-3 font-mono text-xs font-semibold text-[var(--primary)]">${row[3]}</td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>

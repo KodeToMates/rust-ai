@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · Embeddings &amp; RAG — Kizhi AI Lab</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#fff; --content:#faf8f5; --card:#f8f6f2; --card-border:#e8e2d9; --border:#e8e2d9; --foreground:#161413; --muted-foreground:#6b645e; --primary:#e4521b; --primary-foreground:#fff; --success:#059669; }
+    @media (prefers-color-scheme: dark) { :root { --background:#0c0b0a; --content:#161413; --card:#1a1817; --card-border:#2c2825; --border:#2c2825; --foreground:#f5f2eb; --muted-foreground:#a89f97; --primary:#ff6738; --primary-foreground:#141210; --success:#34d399; } }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <header class="pb-4 border-b border-[var(--border)]">
+      <a href="../index.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">← Back to Rust AI Hub</a>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">03 · Embeddings &amp; Vector Search (RAG)</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Type a query to see how <strong>Retrieval-Augmented Generation</strong> ranks KodeToMates knowledge chunks by similarity and injects the top match into the prompt.</p>
+    </header>
+
+    <div class="flex flex-wrap gap-2 items-center">
+      <input id="q" type="text" value="How do you improve SEO and Core Web Vitals?" class="flex-1 min-w-[220px] px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs sm:text-sm" />
+      <button onclick="setQ('Can you build custom AI agents?')" class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">Try: AI Agents</button>
+      <button onclick="setQ('What about website redesign?')" class="px-3 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">Try: Redesign</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 space-y-2.5" id="chunks"></div>
+      <div class="lg:col-span-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Augmented Prompt Sent to LLM</div>
+        <pre id="aug-prompt" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono text-xs whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DOCS = [
+      { id: 'seo.md', kw: ['seo', 'google', 'rank', 'vitals', 'lcp', 'cls', 'crawl', 'schema'], text: 'KodeToMates engineers sub-second Core Web Vitals (LCP, CLS, INP), JSON-LD schema, and technical crawl audits.' },
+      { id: 'ai.md', kw: ['ai', 'agent', 'llm', 'rag', 'chatbot', 'automation', 'rust'], text: 'We build autonomous AI agents, RAG knowledge assistants, and LLM workflow automation in Rust and TypeScript.' },
+      { id: 'redesign.md', kw: ['redesign', 'ui', 'ux', 'modern', 'slow', 'legacy', 'migration'], text: 'Zero-downtime website redesigns migrating legacy stacks to Next.js with preserved SEO equity.' },
+      { id: 'invites.md', kw: ['invitation', 'wedding', 'rsvp', 'event', 'card'], text: 'Interactive mobile-first digital invitations with live RSVP tracking and Google Maps sync.' }
+    ];
+
+    function setQ(val) { document.getElementById('q').value = val; render(); }
+
+    function render() {
+      const words = document.getElementById('q').value.toLowerCase().split(/\W+/).filter(Boolean);
+      const scored = DOCS.map(d => {
+        const hits = words.filter(w => d.kw.some(k => k.includes(w) || w.includes(k))).length;
+        const score = Math.min(0.98, 0.18 + hits * 0.24);
+        return { ...d, score };
+      }).sort((a, b) => b.score - a.score);
+
+      document.getElementById('chunks').innerHTML = scored.map((c, idx) => `
+        <div class="rounded-xl border p-3.5 space-y-1.5 ${idx === 0 ? 'border-[var(--primary)] bg-[var(--card)]' : 'border-[var(--card-border)] bg-[var(--card)] opacity-80'}">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono font-bold">${c.id} ${idx === 0 ? '· Top Match' : ''}</span>
+            <span class="font-mono font-bold text-[var(--primary)]">cosine: ${c.score.toFixed(2)}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div class="h-full bg-[var(--primary)]" style="width:${Math.round(c.score * 100)}%"></div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${c.text}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('aug-prompt').textContent =
+`SYSTEM: Answer using ONLY the retrieved context below.
+
+RETRIEVED CONTEXT (${scored[0].id}, score=${scored[0].score.toFixed(2)}):
+"${scored[0].text}"
+
+USER QUESTION:
+"${document.getElementById('q').value}"`;
+    }
+    document.getElementById('q').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

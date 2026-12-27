@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · Conversation Memory — Kizhi AI Lab</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#fff; --content:#faf8f5; --card:#f8f6f2; --card-border:#e8e2d9; --border:#e8e2d9; --foreground:#161413; --muted-foreground:#6b645e; --primary:#e4521b; --primary-foreground:#fff; --warning:#d97706; }
+    @media (prefers-color-scheme: dark) { :root { --background:#0c0b0a; --content:#161413; --card:#1a1817; --card-border:#2c2825; --border:#2c2825; --foreground:#f5f2eb; --muted-foreground:#a89f97; --primary:#ff6738; --primary-foreground:#141210; --warning:#fbbf24; } }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <header class="pb-4 border-b border-[var(--border)]">
+      <a href="../index.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">← Back to Rust AI Hub</a>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">04 · Conversation Memory &amp; Upstash Redis</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Send messages and adjust the <strong>Sliding Window</strong> to see how Rust + Redis keeps recent context within token limits.</p>
+    </header>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <input id="msg" type="text" placeholder="Add a user message..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs sm:text-sm" />
+      <button id="send" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold cursor-pointer">Send Turn</button>
+      <label class="text-xs flex items-center gap-2 bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 rounded-lg">
+        Window: <span id="win-val" class="font-mono font-bold text-[var(--primary)]">4</span> msgs
+        <input id="win" type="range" min="2" max="8" value="4" class="accent-[var(--primary)]" />
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Active Context Sent to LLM</div>
+        <div id="active-list" class="space-y-2 text-xs"></div>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Evicted / Summarized (Redis LTRIM)</div>
+        <div id="evicted-list" class="space-y-2 text-xs text-[var(--muted-foreground)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const history = [
+      { role: 'user', text: 'Hi Kizhi!' },
+      { role: 'assistant', text: 'Vanakkam! 🦜 How can KodeToMates help today?' },
+      { role: 'user', text: 'Do you build Next.js apps?' },
+      { role: 'assistant', text: 'Yes! Next.js, TypeScript, and Rust/Java backends.' },
+      { role: 'user', text: 'What about AI agents?' },
+      { role: 'assistant', text: 'We build custom RAG & autonomous agent pipelines.' }
+    ];
+
+    function render() {
+      const k = parseInt(document.getElementById('win').value, 10);
+      document.getElementById('win-val').textContent = k;
+      const cut = Math.max(0, history.length - k);
+      const evicted = history.slice(0, cut);
+      const active = history.slice(cut);
+
+      document.getElementById('active-list').innerHTML = active.map(m => `
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <span class="font-mono font-bold text-[var(--primary)]">${m.role}:</span> ${m.text}
+        </div>
+      `).join('');
+
+      document.getElementById('evicted-list').innerHTML = evicted.length
+        ? evicted.map(m => `<div class="p-2.5 rounded-lg bg-[var(--content)]/50 border border-[var(--border)] line-through opacity-75">${m.role}: ${m.text}</div>`).join('')
+        : '<div class="p-3">No messages evicted yet. Send more turns or lower the window.</div>';
+    }
+
+    document.getElementById('send').addEventListener('click', () => {
+      const inp = document.getElementById('msg');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      history.push({ role: 'user', text: txt });
+      history.push({ role: 'assistant', text: `Got it — noted "${txt}" in Redis session!` });
+      inp.value = '';
+      render();
+    });
+    document.getElementById('win').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
